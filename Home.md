@@ -2,7 +2,7 @@
 * Project overview
 * Get started support
 * Documentation
-* Project planning and stats
+* Project planning and status
 * Events
 * Getting involved 
 * Developer support forum 
