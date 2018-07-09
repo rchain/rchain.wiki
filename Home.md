@@ -8,3 +8,6 @@
 * Developer support forum 
 
 is available at [https://developer.rchain.coop](https://developer.rchain.coop).
+
+### Looking for issues related to this project? 
+We track these in JIRA. You can review the issues or report a bug at [https://rchain.atlassian.net](https://rchain.atlassian.net/secure/Dashboard.jspa).
