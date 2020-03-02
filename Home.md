@@ -9,8 +9,10 @@
 
 is available at [https://developer.rchain.coop](https://developer.rchain.coop).
 
+## Table of Contents
+
 ### Node Operator
-* Logging
+* [Logging](./Logging-Config)
 
 ### Dev Spec
 * Encoding
