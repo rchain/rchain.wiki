@@ -53,6 +53,6 @@ rnode -Dlogback.configurationFile=/path/to/your/own/logback.xml run your-argumen
 ## Logging configuration templates
 Maybe most of the operators don't familiar with the (jvm) logging system and don't know how to config the configurations. Here are some configuration template for you to choose.
 
-1. [TimeBasedRolling]()
-2. [SizeBasedRolling]()
-3. [TimeAndSizeBasedRolling]()
+1. [TimeBasedRolling](https://github.com/rchain/rchain/blob/dab612b6098020022c591887c554fbff49504eb8/node/logging-template/logback-timeRolling.xml)
+2. [SizeBasedRolling](https://github.com/rchain/rchain/blob/dab612b6098020022c591887c554fbff49504eb8/node/logging-template/logback-sizeRolling.xml)
+3. [TimeAndSizeBasedRolling](https://github.com/rchain/rchain/blob/dab612b6098020022c591887c554fbff49504eb8/node/logging-template/logback-sizeTimeRolling.xml)
