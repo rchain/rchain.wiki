@@ -1,0 +1,9 @@
+RNode server configuration is based on HOCON notation. Model and default values are provided in [defaults file]( https://github.com/rchain/rchain/blob/dev/node/src/main/resources/defaults.conf). This model is loaded into [NodeConf](https://github.com/rchain/rchain/blob/7383bfeed9d322b0871c559396cd40ff3683daa0/node/src/main/scala/coop/rchain/node/configuration/model.scala) object using https://github.com/pureconfig/pureconfig.
+
+On startup configuration is merged from 3 sources (ordered by priority): command line option, config file provided via command line, and default config.
+
+Therefore, to add new configuration parameter, the following steps should be implemented:
+1. Add new parameter with default value to [HOCON model](https://github.com/rchain/rchain/blob/7383bfeed9d322b0871c559396cd40ff3683daa0/node/src/main/scala/coop/rchain/node/configuration/model.scala)
+2. Add new parameter to [NodeConf](https://github.com/rchain/rchain/blob/7383bfeed9d322b0871c559396cd40ff3683daa0/node/src/main/scala/coop/rchain/node/configuration/model.scala) object
+3. Add new parameter to `run` subcommand for [ScallopConf](https://github.com/rchain/rchain/blob/7383bfeed9d322b0871c559396cd40ff3683daa0/node/src/main/scala/coop/rchain/node/configuration/commandline/Options.scala#L143) and add mappings from ScallopOption to HOCON value in [ConfigMapper](https://github.com/rchain/rchain/blob/dev/node/src/main/scala/coop/rchain/node/configuration/commandline/ConfigMapper.scala)
+4. Modify tests for [HOCON model](https://github.com/rchain/rchain/blob/dev/node/src/test/scala/coop/rchain/node/configuration/hocon/HoconConfigurationSpec.scala) and [CLI options mappings](https://github.com/rchain/rchain/blob/dev/node/src/test/scala/coop/rchain/node/configuration/commandline/ConfigMapperSpec.scala)
