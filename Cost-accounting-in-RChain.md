@@ -16,7 +16,7 @@ new stdout(`rho:io:stdout`) in {
 }
 ```
 
-It takes **`316 phlo`** to execute `hello.rho`. Normally this number might be slightly different because of non-determinism of parallel execution. But this exact code is linear, so wit can be safely assumed as **`316 phlo`**.
+It takes **`316 phlo`** to execute `hello.rho`. Normally this number might be slightly different because of non-determinism of parallel execution of the contract code. But this exact code is linear, so wit can be safely assumed as **`316 phlo`**.
 To see how much `phlo` does it take to execute different rholang operators please refer to https://github.com/rchain/rchain/blob/5407c00474d0b1079d40ec5f2643989b3cbd3488/rholang/src/main/scala/coop/rchain/rholang/interpreter/accounting/Costs.scala#L40
 
 ### phloLimit and phloPrice
