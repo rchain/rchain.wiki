@@ -2,7 +2,7 @@
 There are no articles about RChain cost model right now. Everybody is using RChain is facing a similar problem -> "How can I be sure that the cost of my deploy is right?". This is a very common question and **heavily influence the success of a deploy**.
 
 ### Phlogiston
-`Phogiston` (or `phlo`) is the resource that deployer spends on running the code inside a shard. Its price is measured in 10E-8 *REV*, you can think of it as user express an intention to **buy** phlogiston with REV in his wallet when submitting a deploy. Let 10E-8 *REV* = 1 *rev*
+`Phogiston` (or `phlo`) is the resource that deployer spends on running the code inside a shard. Its price is measured in 10E-8 *REV* (10 nanoREV), you can think of it as user express an intention to **buy** phlogiston with REV in his wallet when submitting a deploy. Let 10E-8 *REV* = 1 *rev*
 
 ## How is the RChain Cost Accounting working
 For demonstration purposes in this article let's use the following contract that prints "hello world" into stdout. Lets call it `hello.rho`.
