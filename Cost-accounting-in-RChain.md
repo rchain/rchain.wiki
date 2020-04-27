@@ -7,7 +7,7 @@ There are actually no articles about how RChain cost is working right now. Every
 
 There are two very important parameters in the deploy  -> [`phloLimit` and `phloPrice`](https://github.com/rchain/rchain/blob/676f48fc35d7cb86f0dd9caf10e32b8074765846/models/src/main/protobuf/CasperMessage.proto#L140-L141). These two parameters depends on how much your deploy is going to cost and what is the maximum cost you can tolerate for the deploy. Let's talk about it separately.
 
-In order to demonstrate more accurately, let's use the contract `HelloWorld.rho` below to be an example(it is just a simple example to print "hello world") which the cost is about **`316`**(normally the cost of the contract would be different because of the unfixed length signatures but it is not what we are going to talk about now so let's supposed it is **`316`**  all the time)
+In order to demonstrate more accurately, let's use the contract `HelloWorld.rho` below to be an example(it is just a simple example to print "hello world") which the cost is about **`316`**.
 
 ```rholang
 new stdout(`rho:io:stdout`) in {
