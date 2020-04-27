@@ -1,13 +1,11 @@
-## Why I am writing this
-There are actually no articles about how RChain cost is working right now. Everybody is using RChain is facing a similar problem -> "How can I be sure that the cost of my deploy is right?". This is a very common question and it is **one of the big reasons related to the success of your deploy**.
+## Whats the purpose if this page
+There are no articles about RChain cost model right now. Everybody is using RChain is facing a similar problem -> "How can I be sure that the cost of my deploy is right?". This is a very common question and **heavily influence the success of a deploy**.
 
-## How the cost accounting is working in RChain
+### Phlogiston
+`Phogiston` (or `phlo`) is the resource that deployer spends on running the code inside a shard. Its price is measured in 10E-9 *REV*, you can think of it as user express an intention to **buy** phlogiston with REV in his wallet when submitting a deploy. Let 10E-9 *REV* = 1 *rev*
 
-### phloLimit and phloPrice
-
-There are two very important parameters in the deploy  -> [`phloLimit` and `phloPrice`](https://github.com/rchain/rchain/blob/676f48fc35d7cb86f0dd9caf10e32b8074765846/models/src/main/protobuf/CasperMessage.proto#L140-L141). These two parameters depends on how much your deploy is going to cost and what is the maximum cost you can tolerate for the deploy. Let's talk about it separately.
-
-In order to demonstrate more accurately, let's use the contract `HelloWorld.rho` below to be an example(it is just a simple example to print "hello world") which the cost is about **`316`**.
+## How is the RChain Cost Accounting working
+For demonstration purposes in this article let's use the following contract that prints "hello world" into stdout. Lets call it `hello.rho`.
 
 ```rholang
 new stdout(`rho:io:stdout`) in {
@@ -15,18 +13,27 @@ new stdout(`rho:io:stdout`) in {
 }
 ```
 
+Execution of `hello.rho` costs about **`316 phlo`**. Normally the cost of the contract might be slightly different because of non-determinism of parallel execution. But it is not what we are going to talk about now so let's assume it is just **`316 phlo`**.
+To see how much `phlo` different rholang operation cost please refer to https://github.com/rchain/rchain/blob/5407c00474d0b1079d40ec5f2643989b3cbd3488/rholang/src/main/scala/coop/rchain/rholang/interpreter/accounting/Costs.scala#L40
+
+### phloLimit and phloPrice
+
+The cost of the deploy is determined by two parameters -> [`phloLimit` and `phloPrice`](https://github.com/rchain/rchain/blob/676f48fc35d7cb86f0dd9caf10e32b8074765846/models/src/main/protobuf/CasperMessage.proto#L140-L141). Let's talk about them separately.
+
 #### phloPrice
-`phloPrice` defines the basic cost of the operations on your deploy. If you deploy the `HelloWorld.rho` contract with `phloPrice=1`, then the system would cost you `1 * 316 ` from your account to execute your deploy. If you deploy the `HelloWorld.rho` contract with `phloPrice=2` then the system would cost you `2 * 316` from your account to execute your deploy. The calculation is pretty straightforward. Normally the validator would pick the deploy with higher phloPrice to propose a block from an economic perspective.
+`phloPrice` defines how much `rev` user is willing to pay for each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` - `732 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is, the more validator incentivised to put it in a block. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
 
 #### phloLimit
-`phloLimit` defines the maximum cost you can tolerate in a deploy. The success of your deploy mostly depends on your `phloLimit` parameter. If you deploy the `HelloWorld.rho` contract with `phloLimit=400`, then your deploy would run successfully. If you deploy the `HelloWorld.rho` contract with `phloLimit=200`, then your deploy would fail and all your operations in your deploy would not apply to the network besides the system would charge you all the `phloLimit` cost for computing.
+`phloLimit` defines the maximum amount of `phlo` user agree to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit` limit, it hard stops and marks deploy as errored with status `Out of phlo`. So its crucial to put high enough `phlo-limit`. 
+As we mentioned, `hello.rho` code requires 316 `phlo` to be executed. So `phloLimit=200` is not sufficient and the deploy execution won't be succesfull.
+If `phloLimit` is more than is neccessary for deploy code to be executed - the remainder will be refunded to deployers wallet after execution.
 
 ### 3 phases in running a deploy
-Besides the `phloLimit` and `phloPrice`, there are 3 phases that would happen in the RChain system when the node picks your deploy and propose a block.
+Cost accounting process consist of 3 stages
 
-1. precharge
-2. user deploy run
-3. refund
+1. Precharge
+2. User deploy execution with consuming of `phlo` 
+3. Refund
 
 The **`precharge`** above is another important cost stage you have to understand.  
 
@@ -62,9 +69,9 @@ These 3 cases cover most of the user cases with different `phloPrice` and `phloL
 
 The `transfer` operation is the most basic use case in the RChain wallet. You have to be careful that the precharge phase would actually affect the total amount of money you try to transfer.
 
-Suppose that D has a wallet which has 1,000,000 and he wants to transfer his money to E. If D deploys the transfer contract with `phloLimit=100,000`  and `phloPrice=1`, the maximum money he can transfer in the user is `900,000` because the transfer contract is a user deploy happens after `precharge`.
+Suppose that D has a wallet which has 1000000 and he wants to transfer his money to E. If D deploys the transfer contract with `phloLimit=100000`  and `phloPrice=1`, the maximum money he can transfer in the user is `900000` because the transfer contract is a user deploy happens after `precharge`.
 
-1. The validator would precharge D `100,000 * 1` 
-2. because of phase 1, D only has `1,000,000-100,000` left in his wallet so the maximum transfer amount would be `900,000`.
+1. The validator would precharge D `100000 * 1` 
+2. because of phase 1, D only has `1000000-900000` left in his wallet so the maximum transfer amount would be `900000`.
 3. refund
 
