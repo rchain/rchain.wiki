@@ -26,7 +26,7 @@ The cost of the deploy is determined by two parameters -> [`phloLimit` and `phlo
 #### phloLimit
 `phloLimit` defines the maximum amount of `phlo` user agree to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit` limit, it hard stops and marks deploy as errored with status `Out of phlo`. So its crucial to put high enough `phlo-limit`. 
 As we mentioned, `hello.rho` code requires 316 `phlo` to be executed. So `phloLimit=200` is not sufficient and the deploy execution won't be succesfull.
-If `phloLimit` is more than is neccessary for deploy code to be executed - the remainder will be refunded to deployers wallet after execution.
+If `phloLimit` is more than is neccessary for deploy code to be executed - the remainder `phlo` is exchanged back to `rev` refunded to deployers wallet after execution.
 
 ### 3 phases in running a deploy
 Cost accounting process consist of 3 stages
