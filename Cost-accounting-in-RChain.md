@@ -4,7 +4,7 @@ This page aims answering the following questions:
 * how to make sure deployer wallet was charged correctly?
 
 ### Phlogiston 
-RChain adopted a notion of a `Phogiston` from early chemical theory as the resource that back computing power of the decentralised computer. For the sake of brevity it is called `Phlo`. To execute code on the computer, user should provide phlogiston which is metaphorically transition into computing. 
+RChain adopted a notion of a `Phogiston` from early chemical theory as the resource that backs computing power of the decentralised computer. For the sake of brevity it is called `Phlo`. To execute code on the computer, user should provide phlogiston which is metaphorically transition into computing. 
 Phlogiston is bought with REV in process of submitting deploy, so `phlo` price is measured `REV` and that's why `REV` has value. `REV` has 8 decimals, so minimal price per `phlo` can be 10E-8 *REV* (10 _nanoREV_). Let 10E-8 *REV* = 1 *rev*.
 
 ## How is the RChain Cost Accounting working
@@ -24,7 +24,7 @@ To see how much `phlo` does it take to execute different rholang operators pleas
 The cost of the deploy is determined by two parameters -> [`phloLimit` and `phloPrice`](https://github.com/rchain/rchain/blob/676f48fc35d7cb86f0dd9caf10e32b8074765846/models/src/main/protobuf/CasperMessage.proto#L140-L141). Let's talk about them separately.
 
 #### phloPrice
-`phloPrice` defines how much `rev` user is willing to pay per each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` `hello.rho` cost is `732 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is set, the more validator incentivised to put it in a block as it will get more `rev` per computing cycle. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
+`phloPrice` defines how much `rev` user is willing to pay per each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` `hello.rho` cost is `632 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is set, the more validator incentivised to put it in a block as it will get more `rev` per computing cycle. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
 
 #### phloLimit
 `phloLimit` defines the maximum amount of `phlo` user agree to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit` limit, it hard stops and marks deploy with error status `Out of phlogiston`. So its crucial to put high enough `phlo-limit`. 
