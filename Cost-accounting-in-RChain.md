@@ -4,7 +4,7 @@ This page aims answering the following questions:
 * how to make sure deployer wallet was charged correctly?
 
 ### Phlogiston 
-RChain adopted a notion of a `Phogiston` from early chemical theory as the resource that backs computing power of the decentralised computer. For the sake of brevity it is called `Phlo`. To execute code on the computer, user should provide phlogiston which is metaphorically transition into computing. 
+RChain adopted a notion of a `Phlogiston` from early chemical theory as the resource that backs computing power of the decentralised computer. For the sake of brevity it is called `Phlo`. To execute code on the computer, user should provide phlogiston which is metaphorically transition into computing. 
 Phlogiston is bought with REV in process of submitting deploy, so `phlo` price is measured `REV` and that's why `REV` has value. `REV` has 8 decimals, so minimal price per `phlo` can be 10E-8 *REV* (10 _nanoREV_). Let 10E-8 *REV* = 1 *rev*.
 
 ## How is the RChain Cost Accounting working
