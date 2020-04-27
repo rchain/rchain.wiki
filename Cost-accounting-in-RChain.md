@@ -1,11 +1,14 @@
 ## Whats the purpose if this page
-There are no articles about RChain cost model right now. Everybody is using RChain is facing a similar problem -> "How can I be sure that the cost of my deploy is right?". This is a very common question and **heavily influence the success of a deploy**.
+This page aims answering the following questions:
+* how to estimate potential cost of the deployment?
+* how to make sure deployer wallet was charged correctly?
 
-### Phlogiston
-`Phogiston` (or `phlo`) is the resource that deployer spends on running the code inside a shard. Its price is measured in 10E-8 *REV* (10 nanoREV), you can think of it as user express an intention to **buy** phlogiston with REV in his wallet when submitting a deploy. Let 10E-8 *REV* = 1 *rev*
+### Phlogiston 
+RChain adopted a notion of a `Phogiston` from early chemical theory as the resource that back computing power of the decentralised computer. For the sake of brevity it is called `Phlo`. To execute code on the computer, user should provide phlogiston which is metaphorically transition into computing. 
+Phlogiston is bought with REV in process of submitting deploy, so `phlo` price is measured `REV` and that's why `REV` has value. `REV` has 8 decimals, so minimal price per `phlo` can be 10E-8 *REV* (10 _nanoREV_). Let 10E-8 *REV* = 1 *rev*.
 
 ## How is the RChain Cost Accounting working
-For demonstration purposes in this article let's use the following contract that prints "hello world" into stdout. Lets call it `hello.rho`.
+For demonstration purpose in this article the following contract that prints "hello world" into stdout is used. Let us call it `hello.rho`.
 
 ```rholang
 new stdout(`rho:io:stdout`) in {
@@ -13,24 +16,26 @@ new stdout(`rho:io:stdout`) in {
 }
 ```
 
-Execution of `hello.rho` costs about **`316 phlo`**. Normally the cost of the contract might be slightly different because of non-determinism of parallel execution. But it is not what we are going to talk about now so let's assume it is just **`316 phlo`**.
-To see how much `phlo` different rholang operation cost please refer to https://github.com/rchain/rchain/blob/5407c00474d0b1079d40ec5f2643989b3cbd3488/rholang/src/main/scala/coop/rchain/rholang/interpreter/accounting/Costs.scala#L40
+It takes about **`316 phlo`** to execute `hello.rho`. Normally this number might be slightly different because of non-determinism of parallel execution. But it is not what we are going to talk about now so let's assume it is just **`316 phlo`**.
+To see how much `phlo` does it take to execute different rholang operators please refer to https://github.com/rchain/rchain/blob/5407c00474d0b1079d40ec5f2643989b3cbd3488/rholang/src/main/scala/coop/rchain/rholang/interpreter/accounting/Costs.scala#L40
 
 ### phloLimit and phloPrice
 
 The cost of the deploy is determined by two parameters -> [`phloLimit` and `phloPrice`](https://github.com/rchain/rchain/blob/676f48fc35d7cb86f0dd9caf10e32b8074765846/models/src/main/protobuf/CasperMessage.proto#L140-L141). Let's talk about them separately.
 
 #### phloPrice
-`phloPrice` defines how much `rev` user is willing to pay for each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` 
- `hello.rho` cost is `732 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is, the more validator incentivised to put it in a block. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
+`phloPrice` defines how much `rev` user is willing to pay per each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` `hello.rho` cost is `732 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is set, the more validator incentivised to put it in a block as it will get more `rev` per computing cycle. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
 
 #### phloLimit
-`phloLimit` defines the maximum amount of `phlo` user agree to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit` limit, it hard stops and marks deploy as errored with status `Out of phlo`. So its crucial to put high enough `phlo-limit`. 
+`phloLimit` defines the maximum amount of `phlo` user agree to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit` limit, it hard stops and marks deploy with error status `Out of phlogiston`. So its crucial to put high enough `phlo-limit`. 
 As we mentioned, `hello.rho` code requires 316 `phlo` to be executed. So `phloLimit=200` is not sufficient and the deploy execution won't be succesfull.
-If `phloLimit` is more than is neccessary for deploy code to be executed - the remainder `phlo` is exchanged back to `rev` refunded to deployers wallet after execution.
+If `phloLimit` is more than is necessary for deploy code to be executed - the remainder `phlo` is exchanged back to `rev` and refunded to deployers wallet after execution.
 
-### 3 phases in running a deploy
-Cost accounting process consist of 3 stages
+### How to predict deploy cost
+The general point is that user knows the exact cost of the deploy execution only after it is processed. So before submitting code to mainnet the strategy is to get the cost estimate by running the code on testnet or the node hosted locally. 
+
+### 3 phases of running a deploy
+Cost accounting process consists of 3 stages
 
 1. Precharge
 2. User deploy execution with consuming of `phlo` 
