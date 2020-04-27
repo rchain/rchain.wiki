@@ -5,7 +5,7 @@ This page aims answering the following questions:
 
 ### Phlogiston 
 RChain adopted a notion of a `Phlogiston` from early chemical theory as the resource that backs computing power of the decentralised computer. For the sake of brevity it is called `Phlo`. To execute code on the computer, user should provide phlogiston which is metaphorically transition into computing. 
-Phlogiston is bought with REV in process of submitting deploy, so `phlo` price is measured `REV` and that's why `REV` has value. `REV` has 8 decimals, so minimal price per `phlo` can be 10E-8 *REV* (10 _nanoREV_). Let 10E-8 *REV* = 1 *rev*.
+Phlogiston is bought with REV in process of submitting deploy, so `phlo` price is measured in `REV` and that's why `REV` has value. `REV` has 8 decimals, so minimal price per `phlo` can be 10E-8 *REV* (10 _nanoREV_). Let 10E-8 *REV* = 1 *rev*.
 
 ## How is the RChain Cost Accounting working
 For demonstration purpose in this article the following contract that prints "hello world" into stdout is used. Let us call it `hello.rho`.
@@ -16,7 +16,7 @@ new stdout(`rho:io:stdout`) in {
 }
 ```
 
-It takes about **`316 phlo`** to execute `hello.rho`. Normally this number might be slightly different because of non-determinism of parallel execution. But it is not what we are going to talk about now so let's assume it is just **`316 phlo`**.
+It takes about **`316 phlo`** to execute `hello.rho`. Normally this number might be slightly different because of non-determinism of parallel execution. But this exact code is linear, so we can safely assume it is **`316 phlo`**.
 To see how much `phlo` does it take to execute different rholang operators please refer to https://github.com/rchain/rchain/blob/5407c00474d0b1079d40ec5f2643989b3cbd3488/rholang/src/main/scala/coop/rchain/rholang/interpreter/accounting/Costs.scala#L40
 
 ### phloLimit and phloPrice
