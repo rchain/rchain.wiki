@@ -62,9 +62,9 @@ These 3 cases cover most of the user cases with different `phloPrice` and `phloL
 
 The `transfer` operation is the most basic use case in the RChain wallet. You have to be careful that the precharge phase would actually affect the total amount of money you try to transfer.
 
-Suppose that D has a wallet which has 1000000 and he wants to transfer his money to E. If D deploys the transfer contract with `phloLimit=100000`  and `phloPrice=1`, the maximum money he can transfer in the user is `900000` because the transfer contract is a user deploy happens after `precharge`.
+Suppose that D has a wallet which has 1,000,000 and he wants to transfer his money to E. If D deploys the transfer contract with `phloLimit=100,000`  and `phloPrice=1`, the maximum money he can transfer in the user is `900,000` because the transfer contract is a user deploy happens after `precharge`.
 
-1. The validator would precharge D `100000 * 1` 
-2. because of phase 1, D only has `1000000-900000` left in his wallet so the maximum transfer amount would be `900000`.
+1. The validator would precharge D `100,000 * 1` 
+2. because of phase 1, D only has `1,000,000-100,000` left in his wallet so the maximum transfer amount would be `900,000`.
 3. refund
 
