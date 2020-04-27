@@ -21,7 +21,8 @@ To see how much `phlo` different rholang operation cost please refer to https://
 The cost of the deploy is determined by two parameters -> [`phloLimit` and `phloPrice`](https://github.com/rchain/rchain/blob/676f48fc35d7cb86f0dd9caf10e32b8074765846/models/src/main/protobuf/CasperMessage.proto#L140-L141). Let's talk about them separately.
 
 #### phloPrice
-`phloPrice` defines how much `rev` user is willing to pay for each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` - `732 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is, the more validator incentivised to put it in a block. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
+`phloPrice` defines how much `rev` user is willing to pay for each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` 
+ `hello.rho` cost is `732 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is, the more validator incentivised to put it in a block. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
 
 #### phloLimit
 `phloLimit` defines the maximum amount of `phlo` user agree to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit` limit, it hard stops and marks deploy as errored with status `Out of phlo`. So its crucial to put high enough `phlo-limit`. 
@@ -69,9 +70,9 @@ These 3 cases cover most of the user cases with different `phloPrice` and `phloL
 
 The `transfer` operation is the most basic use case in the RChain wallet. You have to be careful that the precharge phase would actually affect the total amount of money you try to transfer.
 
-Suppose that D has a wallet which has 1000000 and he wants to transfer his money to E. If D deploys the transfer contract with `phloLimit=100000`  and `phloPrice=1`, the maximum money he can transfer in the user is `900000` because the transfer contract is a user deploy happens after `precharge`.
+Suppose that D has a wallet which has 1,000,000 and he wants to transfer his money to E. If D deploys the transfer contract with `phloLimit=100,000`  and `phloPrice=1`, the maximum money he can transfer in the user is `900,000` because the transfer contract is a user deploy happens after `precharge`.
 
-1. The validator would precharge D `100000 * 1` 
-2. because of phase 1, D only has `1000000-900000` left in his wallet so the maximum transfer amount would be `900000`.
+1. The validator would precharge D `100,000 * 1` 
+2. because of phase 1, D only has `1,000,000-900,000` left in his wallet so the maximum transfer amount would be `900,000`.
 3. refund
 
