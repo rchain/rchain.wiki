@@ -27,57 +27,50 @@ The cost of the deploy is determined by two parameters -> [`phloLimit` and `phlo
 `phloPrice` defines how much `rev` user is willing to pay per each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` `hello.rho` cost is `632 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is set, the more validator incentivised to put it in a block as it will get more `rev` per computing cycle. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
 
 #### phloLimit
-`phloLimit` defines the maximum amount of `phlo` user agree to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit` limit, it hard stops and marks deploy with error status `Out of phlogiston`. So its crucial to put high enough `phlo-limit`. 
+`phloLimit` defines the maximum amount of `phlo` user agrees to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit`, it hard stops and marks deploy with error status `Out of phlogiston`. So its crucial to put high enough `phlo-limit`. 
 As we mentioned, `hello.rho` code requires 316 `phlo` to be executed. So `phloLimit=200` is not sufficient and the deploy execution won't be succesfull.
 If `phloLimit` is more than is necessary for deploy code to be executed - the remainder `phlo` is exchanged back to `rev` and refunded to deployers wallet after execution.
 
 ### How to predict deploy cost
 The general point is that user knows the exact cost of the deploy execution only after it is processed. So before submitting code to mainnet the strategy is to get the cost estimate by running the code on testnet or the node hosted locally. 
 
-### 3 phases of running a deploy
-Cost accounting process consists of 3 stages
+### Charging logic
+Deploy execution is wrapped into charging logic. For each deploy validator goes through 3 steps:
+1. Precharge. Transferring `phloLimit`*`phloPrce` _rev_ from the deployer wallet. 
+2. Code execution with consuming of `phlo`.
+3. Refund. Sending (`phloLimit`-`phloConsumed`)*`phloPrce` _rev_ , back do deployers wallet. 
 
-1. Precharge
-2. User deploy execution with consuming of `phlo` 
-3. Refund
+### Examples
 
-The **`precharge`** above is another important cost stage you have to understand.  
+Let assume user has 0,00001 _REV_ = 1000 _rev_ in his wallet. 
 
-#### Normal cost case
-Let's supposed that user A has a wallet in RChain which contains 1000. User A deploys the `HelloWorld.rho` with `phloLimit=500` and `phloPrice=1`to the network and the validator picks his deploy and proposes.
+#### Succesfull execution
+User submit a deployment with contract `hello.rho` and `phloLimit=500`, `phloPrice=1` to some validator.
 
-1. The validator would `precharge` user A's wallet with amount `500 * 1(phloLimit* phloPrice) = 500`
-2. The validator would execute the `HelloWorld.rho` contract and get a cost with `316`
-3. After the execution of the contract, there are `500 - 316 = 184` remains from precharge and then refund back to user A's wallet.
-4. After all the execution above,  there are `1000 -  500 + 184 = 684` remains in A's wallet.
+1. Validator charges user A wallet with `500 * 1 = 500` _rev_ and exchange them for 500 _phlo_.
+2. Validator executes the code and consumes `316` _phlo_.
+3. Validator exchanges remaining `500 - 316 = 184` _phlo_ back to `184 * 1` _rev_ and return back to users wallet.
+4. Deploy is successful, there are `1000 -  500 + 184 = 684` _rev_ in users wallet.
 
-That is the normal successful case above. 
+#### Precharge failure
+User submit a deployment with contract `hello.rho` and `phloLimit=500`, `phloPrice=3` to some validator.
 
-#### Failing precharge cost case
-Let's take another case that user B has a wallet in RChain which contains 1000. User B deploys the `HelloWorld.rho` with `phloLimit=500` and `phloPrice=3`to the network and the validator picks his deploy and proposes.
+1. Validator fails charging users wallet with `500 * 3 = 1500` _rev_.
+2. Validator won't execute the code inside deployment, but mark it as [`errored`](https://github.com/rchain/rchain/blob/dev/models/src/main/protobuf/CasperMessage.proto#L149). .
+3. Validator won't execute refund.
+4. Deploy failed, users wallet balance unchanged.
 
-1. The validator would `precharge` user B's wallet with amount `500 * 3 (phloLimit* phloPrice) =1500`, but because B's wallet only has 1000 so the precharge phase failed and the validator marks the deploy as [`errored`](https://github.com/rchain/rchain/blob/dev/models/src/main/protobuf/CasperMessage.proto#L149).
-2. The validator won't execute the user deploy.
-3. The validator won't execute the refund.
-4. After all the execution above, there are still 1000 remains in B's wallet.
+#### phloLimit is too small
+User submit a deployment with contract `hello.rho` and `phloLimit=200`, `phloPrice=3` to some validator.
 
-#### Failing user deploy case
-Let's take another case that user C has a wallet in RChain which contains 1000. User C deploys the `HelloWorld.rho` with `phloLimit=200` and `phloPrice=3`to the network and the validator picks his deploy and proposes.
+1. Validator charges user A wallet with `200 * 3 = 600` _rev_ and exchange them for 200 _phlo_.
+2. Validator starts executing deploy code, consumes all `phlo` available but does not complete execution, as there is more `316`-`200`=`116` _phlo_ required for this piece of code to execute. So deploy failed.
+3. Validator consumed all `phlo`, there is nothing to refund.
+4. Deploy failed, user balance is `1000`-`600`=`400` _rev_
 
-1. The validator would `precharge` user C's wallet with amount `200 * 3 (phloLimit* phloPrice) =600`.
-2. The validator would execute the `HelloWorld.rho` but failed with `insufficient fund` because the `HelloWorld.rho` costs `316` which is higher than `phloLimit` and the validator would take all the fee `600`.
-3. The validator won't refund back to C's wallet because all the fees are taken in phase 2.
-4. After all the execution above, there are `1000 - 600 = 400` remains in C's wallet.
+The last example shows that for user it's crucial to provide high enough `phloLimit` as validator won't refund user for computing cycles being executed even if it did not finish the code execution. 
 
-These 3 cases cover most of the user cases with different `phloPrice` and `phloLimit` parameters.
+### Notice about REV transfers
 
-### Another thing should be noticed
-
-The `transfer` operation is the most basic use case in the RChain wallet. You have to be careful that the precharge phase would actually affect the total amount of money you try to transfer.
-
-Suppose that D has a wallet which has 1,000,000 and he wants to transfer his money to E. If D deploys the transfer contract with `phloLimit=100,000`  and `phloPrice=1`, the maximum money he can transfer in the user is `900,000` because the transfer contract is a user deploy happens after `precharge`.
-
-1. The validator would precharge D `100,000 * 1` 
-2. because of phase 1, D only has `1,000,000-900,000` left in his wallet so the maximum transfer amount would be `900,000`.
-3. refund
-
+The amount of precharge affects the wallet balance before actual transfer is executed. 
+So if User has e.g. 1000 _rev_ in a wallet and submit the code that does REV transfer with `phloLimit=200`, `phloPrice=3`, it has only `1000`-`200`*`3`=`400` _rev_ available for this transfer.
