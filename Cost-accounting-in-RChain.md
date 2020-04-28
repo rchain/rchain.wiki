@@ -56,7 +56,7 @@ User submit a deployment with contract `hello.rho` and `phloLimit=500`, `phloPri
 User submit a deployment with contract `hello.rho` and `phloLimit=500`, `phloPrice=3` to some validator.
 
 1. Validator fails charging users wallet with `500 * 3 = 1500` _rev_.
-2. Validator won't execute the code inside deployment, but mark it as [`errored`](https://github.com/rchain/rchain/blob/dev/models/src/main/protobuf/CasperMessage.proto#L149). .
+2. Validator won't execute the code inside deployment, but mark it as [`errored`](https://github.com/rchain/rchain/blob/dev/models/src/main/protobuf/CasperMessage.proto#L149).
 3. Validator won't execute refund.
 4. Deploy failed, users wallet balance unchanged.
 
@@ -72,5 +72,5 @@ The last example shows that for user it's crucial to provide high enough `phloLi
 
 ### Notice about REV transfers
 
-The amount of precharge affects the wallet balance before actual transfer is executed. 
+Precharge affects the wallet balance before actual transfer is executed. 
 So if User has e.g. 1000 _rev_ in a wallet and submit the code that does REV transfer with `phloLimit=200`, `phloPrice=3`, it has only `1000`-`200`*`3`=`400` _rev_ available for this transfer.
