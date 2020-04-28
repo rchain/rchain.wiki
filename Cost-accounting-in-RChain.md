@@ -72,5 +72,5 @@ The last example shows that for user it's crucial to provide high enough `phloLi
 
 ### Notice about REV transfers
 
-Precharge affects the wallet balance before actual transfer is executed. 
+**Precharge affects the wallet balance before actual transfer is executed.** 
 So if User has e.g. 1000 _rev_ in a wallet and submit the code that does REV transfer with `phloLimit=200`, `phloPrice=3`, it has only `1000`-`200`*`3`=`400` _rev_ available for this transfer.
