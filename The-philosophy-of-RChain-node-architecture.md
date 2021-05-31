@@ -1,5 +1,3 @@
-# The philosophy of RChain node architecture
-
 This is a quick guide to RChain node (RNode) architecture and overview of the source code. It is meant for developers who wants to contribute in the core development but also for everyone who wants to know deeper understanding of Rholang implementation and the use of Scala in the functional style.
 
 **DRAFT NOTICE: Some parts of the document are incomplete or work in progress.**
