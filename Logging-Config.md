@@ -1,6 +1,6 @@
 Logs are the most daily life for a node operators. Configuring the logs should be easy for node operators. RNODE is actually using [logback](http://logback.qos.ch) for log configuration.
 
-The default log configuration is like below(You can find it in [here](https://github.com/rchain/rchain/blob/65a47f792a214f45e8c3cea704eea82919bfc411/node/src/main/resources/logback.xml)):
+The default log configuration is like below(You can find it in [here](https://github.com/rchain/rchain/blob/59557e632d506c2df5c6610fde4c8cc10f012296/node/src/main/resources/logback.xml)):
 ```xml
 <configuration>
 
@@ -51,6 +51,6 @@ rnode -Dlogback.configurationFile=/path/to/your/own/logback.xml run your-argumen
 ## Logging configuration templates
 Maybe most of the operators don't familiar with the (jvm) logging system and don't know how to config the configurations. Here are some configuration template for you to choose.
 
-1. [TimeBasedRolling](https://github.com/rchain/rchain/blob/dab612b6098020022c591887c554fbff49504eb8/node/logging-template/logback-timeRolling.xml)
-2. [SizeBasedRolling](https://github.com/rchain/rchain/blob/dab612b6098020022c591887c554fbff49504eb8/node/logging-template/logback-sizeRolling.xml)
-3. [TimeAndSizeBasedRolling](https://github.com/rchain/rchain/blob/dab612b6098020022c591887c554fbff49504eb8/node/logging-template/logback-sizeTimeRolling.xml)
+1. [TimeBasedRolling](https://github.com/rchain/rchain/blob/59557e632d506c2df5c6610fde4c8cc10f012296/node/src/main/resources/logging-template/logback-timeRolling.xml)
+2. [SizeBasedRolling](https://github.com/rchain/rchain/blob/59557e632d506c2df5c6610fde4c8cc10f012296/node/src/main/resources/logging-template/logback-sizeRolling.xml)
+3. [TimeAndSizeBasedRolling](https://github.com/rchain/rchain/blob/59557e632d506c2df5c6610fde4c8cc10f012296/node/src/main/resources/logging-template/logback-sizeTimeRolling.xml)
