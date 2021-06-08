@@ -3,7 +3,7 @@
 Logs are the most daily life for a node operators. Configuring the logs should be easy for node operators. RNODE is actually using [logback](http://logback.qos.ch) for log configuration.
 
 The default log configuration is like below(You can find it in [here](https://github.com/rchain/rchain/blob/65a47f792a214f45e8c3cea704eea82919bfc411/node/src/main/resources/logback.xml)):
-```
+```xml
 <configuration>
 
   <contextListener class="ch.qos.logback.classic.jul.LevelChangePropagator">
@@ -46,7 +46,7 @@ The default log configuration is like below(You can find it in [here](https://gi
 ```
 
 If you want to run the RNODE with your own logging configurations, you can try the command line below
-```
+```sh
 rnode -Dlogback.configurationFile=/path/to/your/own/logback.xml run your-arguments
 ```
 
