@@ -29,7 +29,7 @@ The default log configuration is like below(You can find it in [here](https://gi
   </appender>
 
   <logger name="coop.rchain.shared.EventLogger" level="OFF" />
-  <logger name="coop.rchain.rspace" level="warn" />
+  <logger name="coop.rchain.rspace" level="info" />
   <logger name="org.http4s" level="warn" />
   <logger name="io.netty" level="warn" />
   <logger name="io.grpc" level="warn" />
