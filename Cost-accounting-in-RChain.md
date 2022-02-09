@@ -26,12 +26,12 @@ The cost of the deploy is determined by two parameters -> [`phloLimit` and `phlo
 #### phloPrice
 `phloPrice` defines how much `rev` user is willing to pay per each `phlo`. With `phloPrice=1` `hello.rho` cost is `316 rev`, with `phloPrice=2` `hello.rho` cost is `632 rev`. The calculation is pretty straightforward. In general, the more `phloPrice` for the deploy is set, the more validator incentivised to put it in a block as it will get more `rev` per computing cycle. This depends on pricing policy implemented in particular shard. RChain mainnet root shard at the time of writing (27.04.2020) does not make any difference between deploys with different `phlo-price`, so it makes sense to always deploy with `phlo-price=1`
 
+_To find out the minimum phlo price accepted by the validator, gRPC (`DeployService#status`) and HTTP (`/api/status`) methods returns minimum phlo price value._
+
 #### phloLimit
 `phloLimit` defines the maximum amount of `phlo` user agrees to spend on the deploy. Validator executes the deploy code and in the process of execution consumes `phlo` bought by deployer. Once it reach `phloLimit`, it hard stops and marks deploy with error status `Out of phlogiston`. So its crucial to put high enough `phlo-limit`. 
 As we mentioned, `hello.rho` code requires 316 `phlo` to be executed. So `phloLimit=200` is not sufficient and the deploy execution won't be succesfull.
 If `phloLimit` is more than is necessary for deploy code to be executed - the remainder `phlo` is exchanged back to `rev` and refunded to deployers wallet after execution.
-
-To find out the minimum phlo price accepted by the validator, gRPC (`DeployService#status`) and HTTP (`/api/status`) methods returns minimum phlo price value.
 
 ### How to predict deploy cost
 The general point is that user knows the exact cost of the deploy execution only after it is processed. So before submitting code to mainnet the strategy is to get the cost estimate by running the code on testnet or the node hosted locally. 
