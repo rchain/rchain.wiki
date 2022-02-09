@@ -31,6 +31,8 @@ The cost of the deploy is determined by two parameters -> [`phloLimit` and `phlo
 As we mentioned, `hello.rho` code requires 316 `phlo` to be executed. So `phloLimit=200` is not sufficient and the deploy execution won't be succesfull.
 If `phloLimit` is more than is necessary for deploy code to be executed - the remainder `phlo` is exchanged back to `rev` and refunded to deployers wallet after execution.
 
+To find out the minimum phlo price accepted by the validator, gRPC (`DeployService#status`) and HTTP (`/api/status`) methods returns minimum phlo price value.
+
 ### How to predict deploy cost
 The general point is that user knows the exact cost of the deploy execution only after it is processed. So before submitting code to mainnet the strategy is to get the cost estimate by running the code on testnet or the node hosted locally. 
 
